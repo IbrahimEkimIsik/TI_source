@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Threat Intelligence Analyzer</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+      </div>
+      <h1>Threat Intelligence Analyzer</h1>
+      <p class="subtitle">Analyze IPs, file hashes, domains, and URLs across multiple threat databases</p>
+    </header>
+
+    <section class="search-section">
+      <div class="input-group">
+        <input
+          type="text"
+          id="query-input"
+          placeholder="Enter IP, hash (MD5/SHA1/SHA256), domain, or URL..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button id="analyze-btn">Analyze</button>
+      </div>
+      <div class="examples">
+        <span>Examples:</span>
+        <button class="example-btn" data-value="8.8.8.8">8.8.8.8</button>
+        <button class="example-btn" data-value="44d88612fea8a8f36de82e1278abb02f">EICAR hash</button>
+        <button class="example-btn" data-value="malware.wicar.org">malware.wicar.org</button>
+      </div>
+    </section>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <span id="loading-text">Querying threat intelligence sources...</span>
+    </div>
+
+    <div id="error-banner" class="error-banner hidden"></div>
+
+    <section id="results" class="results hidden">
+
+      <div id="verdict-banner" class="verdict-banner">
+        <div class="verdict-left">
+          <div id="verdict-icon" class="verdict-icon"></div>
+          <div>
+            <div id="verdict-label" class="verdict-label"></div>
+            <div id="input-info" class="input-info"></div>
+          </div>
+        </div>
+        <div class="verdict-right">
+          <div class="score-ring-container">
+            <svg class="score-ring" viewBox="0 0 80 80">
+              <circle class="ring-bg" cx="40" cy="40" r="32"/>
+              <circle id="ring-fill" class="ring-fill" cx="40" cy="40" r="32"/>
+            </svg>
+            <div class="score-text">
+              <span id="threat-score-num">0</span>
+              <span class="score-label">/ 100</span>
+            </div>
+          </div>
+          <div class="score-meta">
+            <div>Threat Score</div>
+            <div id="confidence-text" class="confidence"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="cards-container" class="cards-container"></div>
+
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
